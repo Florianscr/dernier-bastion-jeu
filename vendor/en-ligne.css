@@ -1,0 +1,170 @@
+/* Dernier Bastion : les écrans en ligne (hôtel de vente, classement, guilde).
+   Même bois et même parchemin que la fenêtre Social du jeu (src/45te-social.js) : mêmes couleurs, mêmes bordures, mêmes polices.
+   Fenêtre OPAQUE. Rien ne se comprend par la couleur seule : chaque état est aussi écrit (« choisi », « à toi », « Ouverte »...).
+   CHOIX : la fenêtre annule le zoom général de l'interface (--uiz) et se règle seule, en vrais pixels : 12 px au moins pour un texte,
+   14 px dans un bouton, 44 px de haut pour le doigt. À vérifier en jeu par Opus (voir LISEZ-MOI en tête d'adaptateur-jeu.js). */
+
+html body #enlM { zoom: 1; z-index: 320 !important; padding: 6px; }
+#enlM { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; background: rgba(14, 8, 32, .86); }
+#enlM[hidden] { display: none; }
+#enlM [hidden] { display: none !important; }   /* une zone cachée l'est vraiment, même si elle est en « flex » */
+#enlM * { box-sizing: border-box; }
+
+#enlM .en { position: relative; width: min(900px, 100%); height: min(620px, 100%); display: flex; flex-direction: column;
+  background: linear-gradient(180deg, #f3e7c9, #e2d0a6); border: 5px solid #6b4429; border-radius: 18px;
+  box-shadow: inset 0 0 0 3px #b98a3c, 0 14px 34px rgba(0, 0, 0, .6); color: #3b2614; overflow: hidden;
+  font: 800 15px/1.3 var(--body, 'Nunito', system-ui, sans-serif); }
+
+/* ---- barre du haut ---- */
+#enlM .en-bar { flex: none; display: flex; align-items: center; justify-content: center; position: relative; padding: 7px 56px;
+  background: linear-gradient(180deg, #9a6a3c, #6b4429); border-bottom: 3px solid #4a2c18; }
+#enlM .en-bar span { font-family: var(--display, 'Lilita One', 'Arial Black', Impact, sans-serif); font-size: 20px; color: #fff1cf; letter-spacing: .6px; }
+#enlM .en-or { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: #fff1cf; font-size: 14px; white-space: nowrap; }
+#enlM .so-x { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; min-height: 0 !important; border-radius: 50%;
+  border: 2px solid #3b2614; background: linear-gradient(180deg, #ffb347, #e8742a); color: #fff8ec; font-weight: 900; font-size: 18px; cursor: pointer; padding: 0; }
+
+/* ---- onglets (L1 / R1 à la manette : la classe so-tabs est déjà connue du jeu) ---- */
+#enlM .so-tabs { flex: none; display: flex; gap: 6px; padding: 8px 12px 0; border-bottom: 3px solid #6b4429; overflow-x: auto; }
+#enlM .so-tab { flex: 1 1 0; min-width: 0; min-height: 44px; padding: 6px 8px; border-radius: 10px 10px 0 0; border: 3px solid #6b4429; border-bottom: 0;
+  background: #d8c39a; font-family: var(--display, 'Lilita One', 'Arial Black', sans-serif); font-size: 15px; cursor: pointer; color: #3b2614; white-space: nowrap; }
+#enlM .so-tab.on { background: linear-gradient(180deg, #ffb347, #e8742a); color: #2a1608; text-decoration: underline; text-underline-offset: 3px; }
+#enlM .so-tab small { display: inline-block; margin-left: 4px; padding: 0 6px; border-radius: 9px; background: #3b2614; color: #fff1cf; font: 900 14px var(--body, sans-serif); }
+
+/* ---- corps ---- */
+#enlM .en-corps { flex: 1 1 auto; min-height: 0; display: flex; gap: 10px; padding: 10px 12px; }
+#enlM .en-col { flex: 1 1 0; min-width: 0; min-height: 0; display: flex; flex-direction: column; gap: 8px; }
+#enlM .en-col.etroit { flex: 0 0 200px; }
+#enlM .en-defile { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding-right: 2px; }
+#enlM .en-titre { font-family: var(--display, 'Lilita One', sans-serif); font-size: 16px; margin: 0; }
+#enlM .en-info { padding: 8px 10px; border: 2px dashed #6b4429; border-radius: 10px; background: #fbf3dc; font-size: 14px; }
+#enlM .en-vide { padding: 18px 10px; text-align: center; font-size: 15px; }
+#enlM .en-petit { font-size: 13px; font-weight: 700; }
+
+/* ---- boutons ---- */
+#enlM .en-bt { min-height: 44px; border: 2px solid #3b2614; border-radius: 10px; background: linear-gradient(180deg, #ffb347, #e8742a); color: #2a1608;
+  font: 900 15px var(--body, 'Nunito', system-ui, sans-serif); padding: 6px 14px; cursor: pointer; }
+#enlM .en-bt.alt { background: #d8c39a; }
+#enlM .en-bt.on { background: #3b2614; color: #fff1cf; box-shadow: 0 0 0 3px #b98a3c; }
+#enlM .en-bt.on::before { content: '✓ '; }
+#enlM .en-bt:disabled { background: #b9ad92; color: #5a4a3a; cursor: default; }
+#enlM .en-rang { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+#enlM .en-rang > .en-bt { flex: 1 1 auto; }
+#enlM .en-champ { min-height: 44px; width: 100%; border: 2px solid #6b4429; border-radius: 10px; background: #fffaf0; color: #3b2614;
+  font: 800 16px var(--body, 'Nunito', system-ui, sans-serif); padding: 6px 10px; }
+
+/* ---- une ligne de liste : bois foncé, texte clair ---- */
+#enlM .en-ligne { display: flex; align-items: center; gap: 10px; padding: 6px 8px; margin-bottom: 6px; border-radius: 12px;
+  background: linear-gradient(180deg, #5a3a22, #3b2614); border: 3px solid #6b4429; color: #fff1cf; }
+#enlM .en-ligne.moi { border-color: #fff1cf; border-style: double; border-width: 5px; }
+#enlM .en-ligne .en-ico { flex: none; width: 44px; height: 44px; border-radius: 8px; background: #1b1410; border: 2px solid #6b4429; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+#enlM .en-ico img, #enlM .en-ico canvas, #enlM .en-ico svg { width: 100%; height: 100%; object-fit: contain; }
+#enlM .en-ligne .en-txt { flex: 1 1 auto; min-width: 0; }
+#enlM .en-ligne .en-txt b { display: block; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#enlM .en-ligne .en-txt small { display: block; font-size: 13px; font-weight: 700; color: #f0dcae; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#enlM .en-ligne .en-prix { flex: none; text-align: right; font-size: 15px; white-space: nowrap; }
+#enlM .en-ligne .en-prix small { display: block; font-size: 12px; font-weight: 700; color: #f0dcae; }
+#enlM .en-ligne .en-bt { flex: none; }
+#enlM .en-rg { flex: none; width: 46px; text-align: center; font-family: var(--display, 'Lilita One', sans-serif); font-size: 18px; }
+
+/* image + nom d'une annonce = un bouton : il ouvre la fiche de l'objet */
+#enlM .en-voir { flex: 1 1 auto; min-width: 0; min-height: 44px; display: flex; align-items: center; gap: 10px; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+#enlM .en-voir .en-txt b { text-decoration: underline dotted; text-underline-offset: 3px; }
+#enlM .en-voir .en-txt small { font-size: 14px; }
+#enlM .en-sous { flex: none; flex-wrap: nowrap; overflow-x: auto; }
+#enlM .en-sous > .en-bt { flex: 1 0 auto; padding: 6px 10px; }
+#enlM .en-fichetxt { font-size: 15px; }
+#enlM .en-fichetxt > * { margin: 2px 0; }
+
+/* ---- la grille de mes objets à vendre ---- */
+#enlM .en-grille { display: grid; grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)); gap: 6px; }
+#enlM .en-case { position: relative; aspect-ratio: 1; min-height: 0 !important; min-width: 0 !important; border: 2px solid #6b4429; border-radius: 8px; background: #1b1410; padding: 3px; cursor: pointer;
+  display: flex; align-items: center; justify-content: center; overflow: hidden; }
+#enlM .en-case img, #enlM .en-case canvas, #enlM .en-case svg { width: 100%; height: 100%; object-fit: contain; }
+#enlM .en-case em { position: absolute; left: 2px; bottom: 2px; padding: 0 4px; border-radius: 6px; background: #fff1cf; color: #2a1608; font: 900 14px var(--body, sans-serif); font-style: normal; }
+#enlM .en-case.on { border: 4px solid #fff1cf; box-shadow: 0 0 0 3px #3b2614; }
+#enlM .en-case.on::after { content: '✓'; position: absolute; right: 2px; top: 0; color: #fff1cf; font: 900 16px sans-serif; text-shadow: 0 0 3px #000, 0 0 3px #000; }
+
+/* ---- la fiche (vendre, confirmer) ---- */
+#enlM .en-fiche { display: flex; flex-direction: column; gap: 8px; padding: 10px; border: 3px solid #6b4429; border-radius: 12px; background: #fbf3dc; }
+#enlM .en-fiche .en-tete { display: flex; gap: 10px; align-items: center; }
+#enlM .en-fiche .en-ico { flex: none; width: 56px; height: 56px; border-radius: 8px; background: #1b1410; border: 2px solid #6b4429; overflow: hidden; }
+#enlM .en-prixrang { display: flex; gap: 6px; align-items: center; }
+#enlM .en-prixrang .en-bt { flex: none; min-width: 52px; padding: 6px 8px; }
+#enlM .en-prixrang .en-champ { flex: 1 1 0; min-width: 0; text-align: center; }
+#enlM .en-lib { flex: 0 0 84px; line-height: 1.15; }
+#enlM .en-msg { flex: none; margin: 0 12px 8px; padding: 6px 10px; border-radius: 10px; border: 2px solid #3b2614; background: #3b2614; color: #fff1cf; font-size: 14px; }
+#enlM .en-msg:empty { display: none; }
+
+/* ---- la question par-dessus (acheter ? quitter ? exclure ?) : opaque ---- */
+#enlM .en-voile { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: #2a1608; padding: 10px; z-index: 5; }
+#enlM .en-voile[hidden] { display: none; }
+#enlM .en-question { width: min(460px, 100%); max-height: 100%; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; padding: 14px;
+  background: linear-gradient(180deg, #f3e7c9, #e2d0a6); border: 4px solid #6b4429; border-radius: 14px; box-shadow: inset 0 0 0 2px #b98a3c; }
+#enlM .en-question p { margin: 0; font-size: 16px; }
+
+#enlM [data-conseil]:empty { display: none; }
+
+/* ---- grand écran (tablette, télé) : la même fenêtre, agrandie ---- */
+@media (min-width: 1500px) and (min-height: 980px) { #enlM .en { zoom: 1.5; } }
+
+/* ---- téléphone couché (640×360, 915×412) ---- */
+@media (max-height: 520px) {
+  html body #enlM { padding: 3px; }
+  #enlM .en { height: 100%; width: 100%; border-width: 4px; border-radius: 12px; font-size: 14px; }
+  #enlM .en-bar { padding: 2px 52px; min-height: 48px; }
+  #enlM .en-bar span { font-size: 17px; }
+  #enlM .so-x { width: 46px; height: 44px; border-radius: 12px; right: 3px; }
+  #enlM .so-tabs { padding: 4px 8px 0; gap: 4px; }
+  #enlM .so-tab { font-size: 14px; padding: 4px 6px; }
+  #enlM .en-corps { padding: 6px 8px; gap: 8px; }
+  #enlM .en-col.etroit { flex-basis: 150px; }
+  #enlM .en-col { gap: 5px; }
+  #enlM .en-ligne { padding: 3px 6px; margin-bottom: 4px; gap: 6px; }
+  #enlM .en-ligne .en-txt b { font-size: 14px; }
+  #enlM .en-ligne .en-txt small { font-size: 12px; }
+  #enlM .en-voir { gap: 6px; }
+  #enlM .en-voir .en-txt small { font-size: 14px; }
+  #enlM .en-fiche { padding: 6px; gap: 5px; }
+  #enlM .en-fiche .en-tete .en-ico { display: none; }
+  #enlM .en-fiche .en-tete > div { display: flex; flex-wrap: wrap; gap: 0 8px; align-items: baseline; }
+  #enlM .en-lib { flex-basis: 70px; font-size: 12px; }
+  #enlM .en-prixrang .en-bt { min-width: 46px; padding: 4px 6px; }
+  #enlM .en-grille { grid-template-columns: repeat(auto-fill, minmax(52px, 1fr)); gap: 4px; }
+  #enlM .en-info { padding: 5px 8px; font-size: 13px; }
+  #enlM .en-msg { margin: 0 8px 5px; padding: 4px 8px; font-size: 13px; }
+  #enlM .en-bt { padding: 4px 10px; font-size: 14px; }
+}
+@media (max-width: 700px) {
+  #enlM .en-col.etroit { flex-basis: 132px; }
+  #enlM .en-or { font-size: 13px; left: 8px; }
+  #enlM .en-ligne .en-prix small { display: none; }
+}
+
+/* 9.14 : vu dans le jeu en 640×360 : les petites flèches du navigateur coupaient les grands prix */
+#enlM input[type=number]{-moz-appearance:textfield;appearance:textfield;padding-left:6px;padding-right:6px}
+#enlM input[type=number]::-webkit-inner-spin-button,#enlM input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+
+/* ---- 9.28 (D393) : le classement par trophée : les 8 catégories à gauche, le podium (la hauteur et le mot « 1er » disent la place, pas la couleur) ---- */
+#enlM .en-cats { display: flex; flex-direction: column; gap: 5px; }
+#enlM .en-cat { flex: none; display: flex; align-items: center; gap: 8px; width: 100%; min-height: 44px; padding: 3px 8px; border: 2px solid #6b4429; border-radius: 10px; background: #ead9ae; color: #3b2614; font: 900 14px/1.1 var(--body, 'Nunito', system-ui, sans-serif); text-align: left; cursor: pointer; }
+#enlM .en-cat img { width: 32px; height: 32px; object-fit: contain; flex: none; }
+#enlM .en-cat.on { background: #3b2614; color: #ffe9b0; border-color: #d9a441; box-shadow: inset 0 0 0 2px #d9a441; }
+#enlM .en-cat.on span::before { content: '✓ '; }
+#enlM .en-choix > .en-bt { flex: 1 1 auto; min-height: 40px; padding: 4px 10px; }
+#enlM .en-choix > i { flex: 0 0 8px; }
+#enlM .en-podium { display: flex; align-items: flex-end; justify-content: center; gap: 8px; margin: 2px 4px 10px; }
+#enlM .en-marche { flex: 1 1 0; min-width: 0; max-width: 220px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 6px 8px; border: 3px solid #d9a441; border-radius: 12px 12px 4px 4px; background: linear-gradient(180deg, #5a3a22, #3b2614); color: #fff1cf; }
+#enlM .en-marche b { font: 400 26px/1 var(--display, 'Lilita One', sans-serif); color: #ffd23f; }
+#enlM .en-marche span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 15px; }
+#enlM .en-marche small { font-size: 13px; color: #f0dcae; }
+#enlM .m1 { min-height: 122px; } #enlM .m1 b { font-size: 36px; } #enlM .m2 { min-height: 96px; } #enlM .m3 { min-height: 80px; }
+#enlM .en-marche.moi { border-style: double; border-width: 6px; border-color: #fff1cf; }
+@media (max-height: 520px) { #enlM .en-cat { min-height: 38px !important; font-size: 12px; padding: 2px 5px; gap: 5px; } #enlM .en-cat img { width: 24px; height: 24px; } #enlM .en-choix > .en-bt { min-height: 36px !important; font-size: 12px; padding: 2px 6px; }
+  #enlM .m1 { min-height: 74px; } #enlM .m1 b { font-size: 24px; } #enlM .m2 { min-height: 62px; } #enlM .m3 { min-height: 54px; } #enlM .en-marche { padding: 2px 6px; } #enlM .en-marche b { font-size: 18px; } #enlM .en-marche span { font-size: 13px; } }
+#enlM .so-tabs > .so-tab { max-width: 300px; }   /* 9.28 : l’image de l’onglet ne s’étire pas trop */
+/* 9.29 : l'onglet Récompenses : le mot « Bientôt » en grand, et les phrases des lots en entier */
+#enlM .en-bientot { display: flex; align-items: center; gap: 12px; margin: 2px 0 8px; padding: 8px 12px; border: 3px dashed #ffd23f; border-radius: 10px; background: #2a1a10; color: #fff1cf; }
+#enlM .en-bientot b { flex: none; font: 400 22px/1 var(--display, 'Lilita One', sans-serif); color: #ffd23f; }
+#enlM .en-bientot span { min-width: 0; font-size: 15px; }
+#enlM .en-lot .en-rg { width: 58px; }
+#enlM .en-ligne.en-lot .en-txt small { white-space: normal; font-size: 14px; }
